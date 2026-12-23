@@ -15,7 +15,7 @@ It mainly focuses on backend development skills.
 ## Technologies Used
 
 - **Backend:** Python, Django
-- **Frontend:** HTML, Inline CSS and JS (beginner level)
+- **Frontend:** HTML, CSS and Inline JS (beginner level)
 - **Database:** SQLite
 - **Version Control:** Git and GitHub
 - **Development Environment:** VS Code

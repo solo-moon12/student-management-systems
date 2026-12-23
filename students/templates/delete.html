@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Delete student</title>
+    </head>
+    <body>
+        
+        <form method="post">
+            {% csrf_token %}
+            <p>are you sure you want to delete {{x.first_name}}</p>
+            <a href="/student_list"><button type="submit">Yes</button></a>
+        </form>
+        <button><a href="/student_list">No</a></button>
+        <br><br>
+        <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+
+    </body>
+</html>

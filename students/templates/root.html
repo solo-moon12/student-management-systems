@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+    <title>Student Management</title>
+    <body>
+        
+        <h1>Hello</h1>
+        <a href="/student_list">student list</a> <br><br>
+        <form method="get" action="/student_list ">
+            <input type="text" name="department" placeholder="Enter department">
+            <button type="submit">Search</button>
+
+        </form>
+        <br>
+        <a href="/add">Add a student</a><br><br>
+        <br><br>
+         <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+        
+        
+    </body>
+</html>

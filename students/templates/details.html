@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<body>
+   
+    <h1>
+        Hi {{my.first_name}}
+    </h1>
+    <h2>Details </h2>
+    <p>Full name: {{my.first_name}} {{my.last_name}} </p>
+    <p>Age: {{my.age}}</p>
+    <p>Department: {{my.department}}</p>
+
+    <p><br>
+    <a href="/student_list">return to student list</a></p>
+    <a href="/home">return to home page</a>
+    <br><br>
+     <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+
+</body>
+</html>

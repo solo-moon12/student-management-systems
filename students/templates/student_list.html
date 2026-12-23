@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html
+    <body>
+        {% for x in my_members %}
+                    <h2><a href="students/{{x.id}}">{{x.first_name}} {{x.last_name}}</a>
+                        <br>
+                        age: {{x.age}} <br> department: {{x.department}}
+                        <br>
+                        grade: {{x.grade}}
+                    </h2>
+                    <p><a href="edit/{{x.id}}">Edit this student</a><br><br>
+                    <a href="delete/{{x.id}}">Delete this student</a>
+                    </p>
+        {% endfor %}
+        <br>
+        <a href="/home">return to home page</a>
+        <br><br>
+
+         <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+
+    </body>
+</html>

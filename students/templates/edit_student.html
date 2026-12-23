@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+    <title>edit student</title>
+    <body>
+    <form method="post">
+        {% csrf_token %}
+        <p>first name: <br><input type="text" name='firstname' value='{{my.first_name}}'></p> <br><br>
+        <p>last name: <br><input type="text" name='lastname' value='{{my.last_name}}'> </p><br><br>
+        <p>Age: <br><input type="number" name='age' value='{{my.age}}'></p><br><br>
+        <p>Department: <br><input type="text" name="department" value="{{my.department}}"></p><br><br>
+        <p>Grade: <br><input type="text" name="grade" value="{{my.grade}}"> </p><br><br>
+        <button type="submit">Update student</button>
+     </form>   <br><br>
+    <a href="/student_list">return to student list</a>
+     <br><br>
+     
+           
+            <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+
+   
+
+    </body>
+</html>

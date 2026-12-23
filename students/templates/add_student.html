@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+    <title>add students</title>
+    <body>
+        <form method="post">
+            {% csrf_token %}
+            <br>
+            <input type="text" name="first_name" placeholder="first name"><br><br>
+            <input type="text" name="last_name" placeholder="enter last name"><br><br>
+            <input type="text" name="department" placeholder="enter department"><br><br>
+            <input type="number" name="age" placeholder="enter age"><br><br>
+            <input type="text" name="grade" placeholder="enter grade"><br><br>
+            <br>
+            <button type="submit">Submit</button>
+            <br><br>
+            <a href="/home">return to home page</a>
+        </form>
+        <br><br>
+        <button onclick="document.getElementById('response').showModal()">Logout</button>
+            <dialog id="response">
+                <p>are you sure you want to log out???</p><br>
+                <form method="post" action="{% url 'logout' %}">
+                     {% csrf_token %}
+                <button type="submit">yes</button>
+                </form>
+                <button type="button" onclick="document.getElementById('response').close()"><a href="/home">no</a></button>
+            </dialog>
+    </body>
+</html>
